@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Generate Statement - SecureBank{% endblock %}
+{% block page_title %}Generate Account Statement{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Statement Parameters</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="account" class="form-label">Select Account</label>
+                        <select class="form-select" id="account" name="account" required>
+                            <option value="">Choose account...</option>
+                            {% for account in accounts %}
+                            <option value="{{ account.id }}">
+                                {{ account.account_number }} - {{ account.get_account_type_display }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="start_date" class="form-label">Start Date</label>
+                                <input type="date" class="form-control" id="start_date" name="start_date" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="end_date" class="form-label">End Date</label>
+                                <input type="date" class="form-control" id="end_date" name="end_date" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success">
+                        <h6 class="alert-heading"><i class="fas fa-file-pdf me-2"></i>Statement Features</h6>
+                        <ul class="mb-0">
+                            <li>Professional PDF format</li>
+                            <li>Complete transaction history</li>
+                            <li>Account summary and details</li>
+                            <li>Suitable for tax and record-keeping purposes</li>
+                            <li>Emailed to your registered email address</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'transactions:history' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-download me-1"></i>Generate Statement
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-history me-2"></i>Recent Statements
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">No recent statements</h6>
+                            <small class="text-muted">Generated statements will appear here</small>
+                        </div>
+                        <span class="badge bg-secondary">N/A</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Set default dates (last month)
+    const endDate = new Date();
+    const startDate = new Date();
+    startDate.setMonth(startDate.getMonth() - 1);
+    
+    document.getElementById('start_date').valueAsDate = startDate;
+    document.getElementById('end_date').valueAsDate = endDate;
+});
+</script>
+{% endblock %}
+{% endblock %}

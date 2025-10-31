@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Schedule Payment - SecureBank{% endblock %}
+{% block page_title %}Schedule New Payment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Payment Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.from_account|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.amount|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.to_account_number|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.to_account_name|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    {{ form.description|as_crispy_field }}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.frequency|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.next_payment_date|as_crispy_field }}
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Scheduling Information</h6>
+                        <ul class="mb-0">
+                            <li>One-time payments: Processed once on the specified date</li>
+                            <li>Recurring payments: Automatically repeat based on frequency</li>
+                            <li>Payments are processed at 6:00 AM on scheduled dates</li>
+                            <li>You'll receive email confirmation for each payment</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'transactions:scheduled_payments' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calendar-plus me-1"></i>Schedule Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

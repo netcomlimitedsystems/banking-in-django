@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Transfer Funds - SecureBank{% endblock %}
+{% block page_title %}Transfer Funds{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Transfer Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            {{ form.from_account|as_crispy_field }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.amount|as_crispy_field }}
+                        </div>
+                    </div>
+                    
+                    {{ form.to_account_number|as_crispy_field }}
+                    {{ form.description|as_crispy_field }}
+
+                    <div class="alert alert-info">
+                        <h6 class="alert-heading"><i class="fas fa-info-circle me-2"></i>Transfer Information</h6>
+                        <ul class="mb-0">
+                            <li>Transfers are processed instantly during business hours</li>
+                            <li>Maximum single transfer: $2,000.00</li>
+                            <li>Daily transfer limit: $5,000.00</li>
+                            <li>No transfer fees for standard transfers</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'accounts:account_list' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-1"></i>Transfer Funds
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{% url 'accounts:beneficiary_list' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-users me-1"></i>Manage Beneficiaries
+                    </a>
+                    <a href="{% url 'transactions:scheduled_payments' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-calendar-alt me-1"></i>Scheduled Payments
+                    </a>
+                    <a href="{% url 'transactions:history' %}" class="btn btn-outline-info">
+                        <i class="fas fa-history me-1"></i>Transaction History
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Recent Transfers</h5>
+            </div>
+            <div class="card-body">
+                <div class="list-group list-group-flush">
+                    {% for transaction in recent_transfers|slice:":3" %}
+                    <div class="list-group-item px-0">
+                        <div class="d-flex w-100 justify-content-between">
+                            <small class="text-muted">{{ transaction.created_at|date:"M d" }}</small>
+                            <small class="{% if transaction.to_account.user == user %}text-success{% else %}text-danger{% endif %}">
+                                {% if transaction.to_account.user == user %}+{% else %}-{% endif %}${{ transaction.amount }}
+                            </small>
+                        </div>
+                        <small class="text-muted">{{ transaction.description|truncatewords:3 }}</small>
+                    </div>
+                    {% empty %}
+                    <div class="text-center text-muted py-2">
+                        <small>No recent transfers</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Remove Beneficiary - SecureBank{% endblock %}
+{% block page_title %}Remove Beneficiary{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-body text-center p-5">
+                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-4"></i>
+                <h3>Remove Beneficiary</h3>
+                <p class="text-muted mb-4">
+                    Are you sure you want to remove <strong>{{ object.beneficiary_name }}</strong> from your beneficiaries?
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'accounts:beneficiary_list' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-trash me-1"></i>Yes, Remove
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

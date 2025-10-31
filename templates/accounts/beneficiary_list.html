@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Beneficiaries - SecureBank{% endblock %}
+{% block page_title %}My Beneficiaries{% endblock %}
+
+{% block page_header %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Beneficiaries</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{% url 'accounts:beneficiary_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Add Beneficiary
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        {% if beneficiaries %}
+        <div class="row">
+            {% for beneficiary in beneficiaries %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ beneficiary.beneficiary_name }}</h5>
+                        <p class="card-text">
+                            <strong>Account Number:</strong> {{ beneficiary.beneficiary_account_number }}<br>
+                            <strong>Bank:</strong> {{ beneficiary.bank_name }}<br>
+                            {% if beneficiary.nickname %}
+                            <strong>Nickname:</strong> {{ beneficiary.nickname }}<br>
+                            {% endif %}
+                            <strong>Status:</strong> 
+                            <span class="badge bg-{% if beneficiary.is_approved %}success{% else %}warning{% endif %}">
+                                {{ beneficiary.is_approved|yesno:"Approved,Pending" }}
+                            </span>
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <div class="btn-group w-100">
+                            <a href="{% url 'transactions:transfer' %}" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-paper-plane me-1"></i>Transfer
+                            </a>
+                            <a href="{% url 'accounts:beneficiary_delete' beneficiary.pk %}" class="btn btn-outline-danger btn-sm">
+                                <i class="fas fa-trash me-1"></i>Remove
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-users fa-3x text-muted mb-3"></i>
+                <h3>No Beneficiaries</h3>
+                <p class="text-muted">You haven't added any beneficiaries yet. Add beneficiaries to make transfers easier.</p>
+                <a href="{% url 'accounts:beneficiary_create' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Add Your First Beneficiary
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

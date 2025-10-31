@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}Scheduled Payments - SecureBank{% endblock %}
+{% block page_title %}Scheduled Payments{% endblock %}
+
+{% block page_header %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Scheduled Payments</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{% url 'transactions:scheduled_payment_create' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-1"></i>Schedule Payment
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        {% if scheduled_payments %}
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Description</th>
+                                <th>From Account</th>
+                                <th>To Account</th>
+                                <th>Amount</th>
+                                <th>Frequency</th>
+                                <th>Next Payment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for payment in scheduled_payments %}
+                            <tr>
+                                <td>{{ payment.description }}</td>
+                                <td>{{ payment.from_account.account_number }}</td>
+                                <td>{{ payment.to_account_number }}</td>
+                                <td class="fw-bold">${{ payment.amount }}</td>
+                                <td>
+                                    <span class="badge bg-secondary">{{ payment.get_frequency_display }}</span>
+                                </td>
+                                <td>{{ payment.next_payment_date }}</td>
+                                <td>
+                                    <span class="badge bg-{% if payment.is_active %}success{% else %}secondary{% endif %}">
+                                        {{ payment.is_active|yesno:"Active,Inactive" }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="#" class="btn btn-outline-primary">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <a href="{% url 'transactions:scheduled_payment_delete' payment.pk %}" class="btn btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-calendar-alt fa-3x text-muted mb-3"></i>
+                <h3>No Scheduled Payments</h3>
+                <p class="text-muted">You haven't set up any scheduled payments yet.</p>
+                <a href="{% url 'transactions:scheduled_payment_create' %}" class="btn btn-primary">
+                    <i class="fas fa-plus me-1"></i>Schedule Your First Payment
+                </a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+{% if scheduled_payments %}
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">
+                    <i class="fas fa-info-circle me-2"></i>About Scheduled Payments
+                </h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Benefits</h6>
+                        <ul>
+                            <li>Never miss a payment deadline</li>
+                            <li>Save time on recurring transfers</li>
+                            <li>Better financial planning</li>
+                            <li>Automatic processing</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Important Notes</h6>
+                        <ul>
+                            <li>Payments are processed at 6:00 AM on the scheduled date</li>
+                            <li>Ensure sufficient funds are available</li>
+                            <li>You can cancel scheduled payments anytime</li>
+                            <li>You'll receive email notifications for each payment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,177 @@
+{% extends 'base.html' %}
+
+{% block title %}Transaction History - SecureBank{% endblock %}
+{% block page_title %}Transaction History{% endblock %}
+
+{% block page_header %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Transaction History</h1>
+    <div class="btn-toolbar mb-2 mb-md-0">
+        <a href="{% url 'transactions:generate_statement' %}" class="btn btn-outline-primary">
+            <i class="fas fa-download me-1"></i>Generate Statement
+        </a>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Filters</h5>
+            </div>
+            <div class="card-body">
+                <form method="get" class="row g-3">
+                    <div class="col-md-3">
+                        <label for="account" class="form-label">Account</label>
+                        <select name="account" id="account" class="form-select">
+                            <option value="">All Accounts</option>
+                            {% for account in accounts %}
+                            <option value="{{ account.account_number }}" 
+                                    {% if request.GET.account == account.account_number %}selected{% endif %}>
+                                {{ account.account_number }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="date_from" class="form-label">From Date</label>
+                        <input type="date" name="date_from" id="date_from" class="form-control" 
+                               value="{{ request.GET.date_from }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="date_to" class="form-label">To Date</label>
+                        <input type="date" name="date_to" id="date_to" class="form-control" 
+                               value="{{ request.GET.date_to }}">
+                    </div>
+                    <div class="col-md-3">
+                        <label for="type" class="form-label">Type</label>
+                        <select name="type" id="type" class="form-select">
+                            <option value="">All Types</option>
+                            <option value="deposit" {% if request.GET.type == 'deposit' %}selected{% endif %}>Deposit</option>
+                            <option value="withdrawal" {% if request.GET.type == 'withdrawal' %}selected{% endif %}>Withdrawal</option>
+                            <option value="transfer" {% if request.GET.type == 'transfer' %}selected{% endif %}>Transfer</option>
+                            <option value="interest" {% if request.GET.type == 'interest' %}selected{% endif %}>Interest</option>
+                        </select>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-filter me-1"></i>Apply Filters
+                        </button>
+                        <a href="{% url 'transactions:history' %}" class="btn btn-secondary">
+                            <i class="fas fa-times me-1"></i>Clear Filters
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body p-0">
+                {% if transactions %}
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Description</th>
+                                <th>Account</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Balance After</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for transaction in transactions %}
+                            <tr>
+                                <td>{{ transaction.created_at|date:"M d, Y H:i" }}</td>
+                                <td>
+                                    {{ transaction.description|default:"-" }}
+                                    {% if transaction.from_account and transaction.to_account and transaction.transaction_type == 'transfer' %}
+                                        <br>
+                                        <small class="text-muted">
+                                            From: {{ transaction.from_account.account_number }} 
+                                            → To: {{ transaction.to_account.account_number }}
+                                        </small>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if transaction.from_account.user == user %}
+                                        {{ transaction.from_account.account_number }}
+                                    {% else %}
+                                        {{ transaction.to_account.account_number }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <span class="badge 
+                                        {% if transaction.transaction_type == 'deposit' or transaction.transaction_type == 'interest' %}bg-success
+                                        {% elif transaction.transaction_type == 'withdrawal' %}bg-danger
+                                        {% else %}bg-warning{% endif %}">
+                                        {{ transaction.get_transaction_type_display }}
+                                    </span>
+                                </td>
+                                <td class="{% if transaction.to_account.user == user %}text-success{% else %}text-danger{% endif %} fw-bold">
+                                    {% if transaction.to_account.user == user %}+{% else %}-{% endif %}${{ transaction.amount }}
+                                </td>
+                                <td>
+                                    <span class="badge 
+                                        {% if transaction.status == 'completed' %}bg-success
+                                        {% elif transaction.status == 'pending' %}bg-warning
+                                        {% else %}bg-danger{% endif %}">
+                                        {{ transaction.get_status_display }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if transaction.balance_after %}
+                                        ${{ transaction.balance_after }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if is_paginated %}
+                <div class="card-footer">
+                    <nav aria-label="Transaction pagination">
+                        <ul class="pagination justify-content-center mb-0">
+                            {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Previous</a>
+                            </li>
+                            {% endif %}
+                            
+                            {% for num in page_obj.paginator.page_range %}
+                            <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                                <a class="page-link" href="?page={{ num }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">{{ num }}</a>
+                            </li>
+                            {% endfor %}
+                            
+                            {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% for key, value in request.GET.items %}{% if key != 'page' %}&{{ key }}={{ value }}{% endif %}{% endfor %}">Next</a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </nav>
+                </div>
+                {% endif %}
+
+                {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-receipt fa-3x text-muted mb-3"></i>
+                    <h5>No Transactions Found</h5>
+                    <p class="text-muted">No transactions match your current filters.</p>
+                    <a href="{% url 'transactions:history' %}" class="btn btn-primary">View All Transactions</a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

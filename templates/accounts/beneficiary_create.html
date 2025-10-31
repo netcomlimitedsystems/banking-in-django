@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}Add Beneficiary - SecureBank{% endblock %}
+{% block page_title %}Add New Beneficiary{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Beneficiary Details</h5>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {{ form.beneficiary_name|as_crispy_field }}
+                    {{ form.beneficiary_account_number|as_crispy_field }}
+                    {{ form.bank_name|as_crispy_field }}
+                    {{ form.nickname|as_crispy_field }}
+
+                    <div class="alert alert-warning">
+                        <h6 class="alert-heading"><i class="fas fa-exclamation-triangle me-2"></i>Important</h6>
+                        <ul class="mb-0">
+                            <li>Please double-check the account number and bank details</li>
+                            <li>Beneficiaries require approval before they can be used for transfers</li>
+                            <li>Transfers to approved beneficiaries are processed instantly</li>
+                        </ul>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'accounts:beneficiary_list' %}" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Add Beneficiary
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

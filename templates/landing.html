@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank - Modern Online Banking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --primary-dark: #1e3d72;
+            --secondary: #34c759;
+            --accent: #ff6b6b;
+            --warning: #ffc107;
+            --info: #0dcaf0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            --gradient-secondary: linear-gradient(135deg, var(--secondary), #28a745);
+            --gradient-accent: linear-gradient(135deg, var(--accent), #dc3545);
+        }
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: var(--gradient);
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><circle cx="200" cy="200" r="2" fill="white" opacity="0.1"/><circle cx="600" cy="300" r="1" fill="white" opacity="0.1"/><circle cx="800" cy="150" r="1.5" fill="white" opacity="0.1"/><circle cx="300" cy="600" r="1" fill="white" opacity="0.1"/><circle cx="700" cy="700" r="2" fill="white" opacity="0.1"/></svg>');
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.98) !important;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero-content {
+            padding-top: 120px;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn-hero {
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom {
+            background: white;
+            color: var(--primary);
+            border: none;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline-light-custom {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+        }
+        
+        .btn-outline-light-custom:hover {
+            background: white;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Dynamic Feature Cards */
+        .feature-card {
+            border: none;
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .feature-card-primary::before { background: var(--gradient); }
+        .feature-card-success::before { background: var(--gradient-secondary); }
+        .feature-card-danger::before { background: var(--gradient-accent); }
+        .feature-card-warning::before { background: linear-gradient(135deg, var(--warning), #ffb300); }
+        .feature-card-info::before { background: linear-gradient(135deg, var(--info), #0ba5d1); }
+        .feature-card-dark::before { background: linear-gradient(135deg, var(--dark), #495057); }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .feature-icon-primary { background: var(--gradient); }
+        .feature-icon-success { background: var(--gradient-secondary); }
+        .feature-icon-danger { background: var(--gradient-accent); }
+        .feature-icon-warning { background: linear-gradient(135deg, var(--warning), #ffb300); }
+        .feature-icon-info { background: linear-gradient(135deg, var(--info), #0ba5d1); }
+        .feature-icon-dark { background: linear-gradient(135deg, var(--dark), #495057); }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: #6c757d;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .stats-section {
+            background: var(--light);
+            padding: 80px 0;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1.1rem;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .testimonial-card {
+            border: none;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            margin: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .testimonial-role {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .cta-section {
+            background: var(--gradient);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer h5 {
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .mobile-preview {
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-15deg) rotateX(5deg);
+            transition: all 0.5s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .mobile-preview:hover {
+            transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+            animation: none;
+        }
+        
+        /* New styles for rounded images */
+        .rounded-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #f8f9fa;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover .rounded-avatar {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ceo-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            margin: 0 auto 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .ceo-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .team-section {
+            background: var(--light);
+            padding: 100px 0;
+        }
+        
+        .team-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            border: 4px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .ceo-quote {
+            font-style: italic;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .mobile-preview {
+                transform: none;
+                margin: 2rem auto;
+            }
+            
+            .ceo-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+        
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            top: -150px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            bottom: -100px;
+            left: -50px;
+            animation-delay: 2s;
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg); 
+            }
+            50% { 
+                transform: translateY(-20px) rotate(180deg); 
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+            }
+            50% { 
+                transform: scale(1.05);
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        /* Security Features Animation */
+        .security-feature-item {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.5s ease;
+        }
+
+        .security-feature-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Stats Counter Animation */
+        .stat-number {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .stat-number.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gradient Backgrounds for Sections */
+        .gradient-bg-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .gradient-bg-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        /* Card Color Variations */
+        .card-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
+        .card-success { background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; }
+        .card-danger { background: linear-gradient(135deg, #fa709a, #fee140); color: white; }
+        .card-warning { background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333; }
+        .card-info { background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333; }
+        .card-dark { background: linear-gradient(135deg, #2c3e50, #3498db); color: white; }
+
+        /* Compact Security Features */
+        .compact-security-item {
+            cursor: pointer;
+            padding: 1rem 1.5rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            margin-bottom: 0.5rem;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .compact-security-item:hover {
+            background-color: #f8f9fa;
+            border-left-color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        .compact-security-item.active {
+            background-color: #e3f2fd;
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .security-explanation {
+            padding: 1rem 1.5rem;
+            background: #f8f9fa;
+            border-radius: 0 0 10px 10px;
+            border-top: 1px solid #e9ecef;
+            margin-top: -0.5rem;
+            margin-bottom: 0.5rem;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { 
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-10px);
+            }
+            to { 
+                opacity: 1;
+                max-height: 500px;
+                transform: translateY(0);
+            }
+        }
+
+        .security-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .security-icon-encryption { background: var(--gradient); }
+        .security-icon-auth { background: var(--gradient-secondary); }
+        .security-icon-fraud { background: var(--gradient-accent); }
+        .security-icon-fdic { background: linear-gradient(135deg, var(--warning), #ffb300); }
+        .security-icon-audit { background: linear-gradient(135deg, var(--info), #0ba5d1); }
+
+        .security-item-content {
+            flex: 1;
+        }
+
+        .security-arrow {
+            transition: transform 0.3s ease;
+            color: #6c757d;
+        }
+
+        .compact-security-item.active .security-arrow {
+            transform: rotate(180deg);
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="{% url 'landing' %}">
+                <i class="fas fa-university me-2"></i>SecureBank
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#team">Our Team</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#security">Security</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimonials">Testimonials</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-sm">Sign In</a>
+                    </li>
+                    <li class="nav-item ms-2">
+                        <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm pulse-animation">Get Started</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="floating-shape shape-1"></div>
+        <div class="floating-shape shape-2"></div>
+        <div class="floating-shape shape-3"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                        <h1 class="hero-title">Banking Made <span class="text-warning">Simple</span>, Secure & Smart</h1>
+                        <p class="hero-subtitle">
+                            Experience the future of banking with our cutting-edge digital platform. 
+                            Manage your finances effortlessly with advanced security and intuitive features.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="{% url 'accounts:register' %}" class="btn btn-hero btn-primary-custom me-3">
+                                <i class="fas fa-rocket me-2"></i>Get Started Free
+                            </a>
+                            <a href="#features" class="btn btn-hero btn-outline-light-custom">
+                                <i class="fas fa-play-circle me-2"></i>Learn More
+                            </a>
+                        </div>
+                        <div class="mt-5">
+                            <div class="row">
+                                <div class="col-4" data-aos="fade-up" data-aos-delay="100">
+                                    <div class="text-center">
+                                        <h4 class="text-white mb-1">24/7</h4>
+                                        <small class="text-white-50">Support</small>
+                                    </div>
+                                </div>
+                                <div class="col-4" data-aos="fade-up" data-aos-delay="200">
+                                    <div class="text-center">
+                                        <h4 class="text-white mb-1">256-bit</h4>
+                                        <small class="text-white-50">Encryption</small>
+                                    </div>
+                                </div>
+                                <div class="col-4" data-aos="fade-up" data-aos-delay="300">
+                                    <div class="text-center">
+                                        <h4 class="text-white mb-1">$0</h4>
+                                        <small class="text-white-50">Monthly Fees</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-center" data-aos="fade-left" data-aos-duration="1000">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 600'%3E%3Crect width='400' height='600' fill='%23ffffff' rx='30'/%3E%3Crect x='20' y='20' width='360' height='80' fill='%232c5aa0' rx='15'/%3E%3Crect x='50' y='40' width='80' height='20' fill='%23ffffff' rx='10'/%3E%3Crect x='270' y='40' width='80' height='20' fill='%23ffffff' rx='10'/%3E%3Crect x='20' y='120' width='360' height='100' fill='%23f8f9fa' rx='15'/%3E%3Crect x='50' y='140' width='120' height='15' fill='%236c757d' rx='7.5'/%3E%3Crect x='50' y='165' width='200' height='25' fill='%23212529' rx='12.5'/%3E%3Crect x='50' y='200' width='80' height='15' fill='%236c757d' rx='7.5'/%3E%3Crect x='150' y='200' width='100' height='15' fill='%236c757d' rx='7.5'/%3E%3Crect x='20' y='240' width='360' height='60' fill='%23f8f9fa' rx='10'/%3E%3Crect x='50' y='255' width='120' height='15' fill='%236c757d' rx='7.5'/%3E%3Crect x='200' y='255' width='150' height='15' fill='%232c5aa0' rx='7.5'/%3E%3Crect x='20' y='320' width='360' height='200' fill='%23f8f9fa' rx='15'/%3E%3Crect x='50' y='340' width='300' height='15' fill='%236c757d' rx='7.5'/%3E%3Crect x='50' y='370' width='250' height='15' fill='%23212529' rx='7.5'/%3E%3Crect x='50' y='395' width='200' height='15' fill='%23212529' rx='7.5'/%3E%3Crect x='50' y='420' width='180' height='15' fill='%23212529' rx='7.5'/%3E%3Crect x='50' y='445' width='220' height='15' fill='%23212529' rx='7.5'/%3E%3Crect x='50' y='470' width='150' height='15' fill='%23212529' rx='7.5'/%3E%3Crect x='50' y='495' width='280' height='15' fill='%232c5aa0' rx='7.5'/%3E%3C/svg%3E" 
+                             alt="Banking App Preview" class="mobile-preview img-fluid" style="max-width: 300px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Why Choose SecureBank?</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Discover the features that make SecureBank the preferred choice for modern banking
+            </p>
+            
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card feature-card-primary">
+                        <div class="feature-icon feature-icon-primary">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Advanced Security</h4>
+                        <p class="text-muted">
+                            Bank with confidence using our military-grade encryption, 
+                            multi-factor authentication, and real-time fraud monitoring.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card feature-card-success">
+                        <div class="feature-icon feature-icon-success">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Instant Transfers</h4>
+                        <p class="text-muted">
+                            Send and receive money instantly with zero fees. Domestic 
+                            and international transfers processed in real-time.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card feature-card-danger">
+                        <div class="feature-icon feature-icon-danger">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4>Smart Analytics</h4>
+                        <p class="text-muted">
+                            Get insights into your spending patterns with intelligent 
+                            analytics and personalized financial recommendations.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-card feature-card-warning">
+                        <div class="feature-icon feature-icon-warning">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h4>Mobile First</h4>
+                        <p class="text-muted">
+                            Access your accounts anywhere with our responsive mobile 
+                            app designed for seamless banking on the go.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-card feature-card-info">
+                        <div class="feature-icon feature-icon-info">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4>AI Assistant</h4>
+                        <p class="text-muted">
+                            Get 24/7 support from our AI-powered assistant for 
+                            quick answers to your banking questions.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="feature-card feature-card-dark">
+                        <div class="feature-icon feature-icon-dark">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h4>High-Yield Savings</h4>
+                        <p class="text-muted">
+                            Earn competitive interest rates on your savings with 
+                            our high-yield savings accounts and investment options.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Meet Our Leadership</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                The experienced team driving innovation in modern banking
+            </p>
+            
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8 text-center" data-aos="zoom-in">
+                    {% if ceo_profile %}
+                        <!-- Dynamic CEO Profile -->
+                        <img src="{{ ceo_profile.image.url }}" 
+                            alt="{{ ceo_profile.name }} - {{ ceo_profile.title }}" 
+                            class="ceo-image">
+                        <h3 class="mb-3">{{ ceo_profile.name }}</h3>
+                        <p class="lead text-muted mb-4">{{ ceo_profile.title }}</p>
+                        <p class="ceo-quote">
+                            "{{ ceo_profile.quote }}"
+                        </p>
+                        <div class="d-flex justify-content-center">
+                            {% if ceo_profile.linkedin_url %}
+                            <a href="{{ ceo_profile.linkedin_url }}" class="btn btn-outline-primary me-2" target="_blank">
+                                <i class="fab fa-linkedin me-1"></i> LinkedIn
+                            </a>
+                            {% endif %}
+                            {% if ceo_profile.twitter_url %}
+                            <a href="{{ ceo_profile.twitter_url }}" class="btn btn-outline-secondary" target="_blank">
+                                <i class="fab fa-twitter me-1"></i> Twitter
+                            </a>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <!-- Fallback CEO Profile (shown only when no CEO profile is set) -->
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=400&q=80" 
+                            alt="James Wilson - CEO of SecureBank" class="ceo-image">
+                        <h3 class="mb-3">James Wilson</h3>
+                        <p class="lead text-muted mb-4">Chief Executive Officer</p>
+                        <p class="ceo-quote">
+                            "At SecureBank, we believe that banking should be accessible, secure, and empowering 
+                            for everyone. Our mission is to redefine the banking experience through innovation 
+                            and customer-centric solutions."
+                        </p>
+                        <div class="d-flex justify-content-center">
+                            <a href="#" class="btn btn-outline-primary me-2">
+                                <i class="fab fa-linkedin me-1"></i> LinkedIn
+                            </a>
+                            <a href="#" class="btn btn-outline-secondary">
+                                <i class="fab fa-twitter me-1"></i> Twitter
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <!-- Static Team Members (CTO, CFO, CMO) -->
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=400&q=80" 
+                            alt="Sarah Chen - CTO" class="team-image">
+                        <h5>Matt Chen</h5>
+                        <p class="text-muted mb-2">Chief Technology Officer</p>
+                        <p class="small text-muted">
+                            Former Google engineering lead with 15+ years in fintech innovation
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=400&q=80" 
+                            alt="Michael Rodriguez - CFO" class="team-image">
+                        <h5>Michael Rodriguez</h5>
+                        <p class="text-muted mb-2">Chief Financial Officer</p>
+                        <p class="small text-muted">
+                            Ex-Wall Street analyst with expertise in financial strategy and risk management
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="team-card">
+                        <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=400&q=80" 
+                            alt="Emily Parker - CMO" class="team-image">
+                        <h5>Emily Parker</h5>
+                        <p class="text-muted mb-2">Chief Marketing Officer</p>
+                        <p class="small text-muted">
+                            Brand strategist with track record of building successful fintech brands
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-number" id="stat1">0</div>
+                    <div class="stat-label">Happy Customers</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-number" id="stat2">0</div>
+                    <div class="stat-label">Assets Managed</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-number" id="stat3">0</div>
+                    <div class="stat-label">Uptime Guarantee</div>
+                </div>
+                <div class="col-md-3 col-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Customer Support</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section id="security" class="py-5" style="padding: 100px 0;">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto" data-aos="fade-up">
+                    <h2 class="section-title text-center">Bank-Level Security You Can Trust</h2>
+                    <p class="lead mb-5 text-center">
+                        Your security is our top priority. We employ the highest standards 
+                        in banking security to protect your data and transactions.
+                    </p>
+                    
+                    <div class="compact-security-list">
+                        <!-- 256-bit SSL Encryption -->
+                        <div class="compact-security-item" data-feature="encryption">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center">
+                                    <div class="security-icon security-icon-encryption">
+                                        <i class="fas fa-lock"></i>
+                                    </div>
+                                    <div class="security-item-content">
+                                        <h6 class="mb-1">256-bit SSL Encryption</h6>
+                                        <p class="mb-0 text-muted small">For all data transmission</p>
+                                    </div>
+                                </div>
+                                <div class="security-arrow">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-explanation d-none" id="encryption-explanation">
+                            <h6 class="text-primary mb-2">🔒 How 256-bit SSL Encryption Protects You</h6>
+                            <p class="mb-2">Think of this as an unbreakable tunnel between your device and our servers. Any information you send, like a password or a transaction, is scrambled into a complex code that is virtually impossible for anyone else to decipher.</p>
+                            <p class="mb-0">You'll see the padlock icon (🔒) in your browser bar when this is active, ensuring all your data remains private and secure during transmission.</p>
+                        </div>
+
+                        <!-- Multi-factor Authentication -->
+                        <div class="compact-security-item" data-feature="authentication">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center">
+                                    <div class="security-icon security-icon-auth">
+                                        <i class="fas fa-fingerprint"></i>
+                                    </div>
+                                    <div class="security-item-content">
+                                        <h6 class="mb-1">Multi-factor Authentication</h6>
+                                        <p class="mb-0 text-muted small">And biometric login</p>
+                                    </div>
+                                </div>
+                                <div class="security-arrow">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-explanation d-none" id="authentication-explanation">
+                            <h6 class="text-primary mb-2">👤 Multi-layer Account Protection</h6>
+                            <p class="mb-2">This adds a second layer of security beyond your password. Even if someone knew your password, they couldn't access your account without also having your unique, physical device (for a code) or your fingerprint/face (biometric login).</p>
+                            <p class="mb-0">It's like needing both a key and a fingerprint scan to enter a vault - double the protection for your financial data.</p>
+                        </div>
+
+                        <!-- Real-time Fraud Detection -->
+                        <div class="compact-security-item" data-feature="fraud">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center">
+                                    <div class="security-icon security-icon-fraud">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="security-item-content">
+                                        <h6 class="mb-1">Real-time Fraud Detection</h6>
+                                        <p class="mb-0 text-muted small">And prevention systems</p>
+                                    </div>
+                                </div>
+                                <div class="security-arrow">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-explanation d-none" id="fraud-explanation">
+                            <h6 class="text-primary mb-2">🚨 24/7 Transaction Monitoring</h6>
+                            <p class="mb-2">Our advanced system continuously monitors your account for suspicious activity, 24/7. Using machine learning algorithms, we analyze transaction patterns to identify potential fraud.</p>
+                            <p class="mb-0">If we detect a transaction that seems out of the ordinary—like a purchase in a different country or unusual spending patterns—we may alert you immediately to confirm it's really you.</p>
+                        </div>
+
+                        <!-- FDIC Insurance -->
+                        <div class="compact-security-item" data-feature="fdic">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center">
+                                    <div class="security-icon security-icon-fdic">
+                                        <i class="fas fa-landmark"></i>
+                                    </div>
+                                    <div class="security-item-content">
+                                        <h6 class="mb-1">FDIC Insurance</h6>
+                                        <p class="mb-0 text-muted small">Up to $250,000 per account</p>
+                                    </div>
+                                </div>
+                                <div class="security-arrow">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-explanation d-none" id="fdic-explanation">
+                            <h6 class="text-primary mb-2">🏛️ Government-Backed Protection</h6>
+                            <p class="mb-2">The Federal Deposit Insurance Corporation (FDIC) is a U.S. government agency that protects depositors against the loss of their insured deposits.</p>
+                            <p class="mb-0">Your deposits are insured up to $250,000 per account, protecting your money in the extremely unlikely event of a bank failure. This means your funds are safe and secure with us.</p>
+                        </div>
+
+                        <!-- Regular Security Audits -->
+                        <div class="compact-security-item" data-feature="audits">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div class="d-flex align-items-center">
+                                    <div class="security-icon security-icon-audit">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                    <div class="security-item-content">
+                                        <h6 class="mb-1">Regular Security Audits</h6>
+                                        <p class="mb-0 text-muted small">And penetration testing</p>
+                                    </div>
+                                </div>
+                                <div class="security-arrow">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="security-explanation d-none" id="audits-explanation">
+                            <h6 class="text-primary mb-2">🛡️ Proactive Security Measures</h6>
+                            <p class="mb-2">We don't just set up defenses and hope they work. We proactively hire expert ethical hackers to try to break into our systems, just like a real attacker would.</p>
+                            <p class="mb-0">This continuous testing helps us find and fix potential vulnerabilities before they can be exploited, ensuring our security measures remain state-of-the-art.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-light" style="padding: 100px 0;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What Our Customers Say</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">
+                Don't just take our word for it - hear from our satisfied customers
+            </p>
+            
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "SecureBank has completely transformed how I manage my finances. The interface is intuitive and the security features give me peace of mind."
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&h=400&q=80" 
+                                     alt="Sarah Johnson" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">Matt Johnson</div>
+                                <div class="testimonial-role">Small Business Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The instant transfer feature has been a game-changer for my business. No more waiting days for payments to clear!"
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Michael Chen" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">Michael Chen</div>
+                                <div class="testimonial-role">Freelance Developer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "I've tried many banking apps, but SecureBank stands out with its clean design and powerful features. Highly recommended!"
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Emily Parker" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">Emily Parker</div>
+                                <div class="testimonial-role">Marketing Manager</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Additional Testimonials -->
+            <div class="row mt-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "As a freelancer, the ability to schedule payments and track expenses has saved me hours each week. Love this platform!"
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="David Kim" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">David Kim</div>
+                                <div class="testimonial-role">Graphic Designer</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "The savings goals feature helped me save for my dream vacation. I reached my target 3 months ahead of schedule!"
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Lisa Thompson" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">Lisa Thompson</div>
+                                <div class="testimonial-role">Teacher</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-card">
+                        <div class="testimonial-text">
+                            "Customer service is outstanding! They resolved my issue in minutes, not hours. This is how banking should be."
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <div class="flex-shrink-0">
+                                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&h=100&q=80" 
+                                     alt="Robert Martinez" class="rounded-avatar">
+                            </div>
+                            <div class="flex-grow-1 ms-3">
+                                <div class="testimonial-author">Robert Martinez</div>
+                                <div class="testimonial-role">Restaurant Owner</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2 class="cta-title" data-aos="fade-up">Ready to Get Started?</h2>
+            <p class="lead mb-4 opacity-90" data-aos="fade-up" data-aos-delay="100">
+                Join thousands of satisfied customers and experience modern banking today
+            </p>
+            <div class="cta-buttons" data-aos="fade-up" data-aos-delay="200">
+                <a href="{% url 'accounts:register' %}" class="btn btn-hero btn-light me-3">
+                    <i class="fas fa-user-plus me-2"></i>Create Free Account
+                </a>
+                <a href="{% url 'accounts:login' %}" class="btn btn-hero btn-outline-light">
+                    <i class="fas fa-sign-in-alt me-2"></i>Sign In
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4" data-aos="fade-up">
+                    <h5><i class="fas fa-university me-2"></i>SecureBank</h5>
+                    <p class="text-muted">
+                        Modern banking solutions for the digital age. Secure, fast, and reliable 
+                        financial services at your fingertips.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="text-muted me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+                    <h5>Products</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Personal Banking</a></li>
+                        <li><a href="#">Business Accounts</a></li>
+                        <li><a href="#">Loans</a></li>
+                        <li><a href="#">Investments</a></li>
+                        <li><a href="#">Credit Cards</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+                    <h5>Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+                    <h5>Contact</h5>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone me-2"></i>+(254)-707-664-316</li>
+                        <li><i class="fas fa-envelope me-2"></i>support@securebank.com</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Nairobi Kenya, KE</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-0">&copy; 2025 SecureBank. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="text-muted mb-0">FDIC Insured • Member FDIC</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNavbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // Animate security features on scroll
+        const securityFeatures = document.querySelectorAll('.security-feature-item');
+        const securityObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 200);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        securityFeatures.forEach(feature => {
+            securityObserver.observe(feature);
+        });
+
+        // Animated counter for stats
+        function animateCounter(element, finalValue, duration = 2000) {
+            let start = 0;
+            const increment = finalValue / (duration / 16);
+            const timer = setInterval(() => {
+                start += increment;
+                if (start >= finalValue) {
+                    element.textContent = finalValue.toLocaleString() + (element.id === 'stat3' ? '%' : '+');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(start).toLocaleString() + (element.id === 'stat3' ? '%' : '+');
+                }
+            }, 16);
+        }
+
+        // Observe stats for animation
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    if (entry.target.id === 'stat1') animateCounter(entry.target, 50000);
+                    if (entry.target.id === 'stat2') animateCounter(entry.target, 2);
+                    if (entry.target.id === 'stat3') animateCounter(entry.target, 99.9);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(stat => {
+            if (stat.id) statObserver.observe(stat);
+        });
+
+        // Compact security feature click handler
+        document.querySelectorAll('.compact-security-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const feature = this.getAttribute('data-feature');
+                const explanation = document.getElementById(feature + '-explanation');
+                
+                // Toggle active class
+                this.classList.toggle('active');
+                
+                // Toggle explanation visibility
+                if (explanation.classList.contains('d-none')) {
+                    explanation.classList.remove('d-none');
+                } else {
+                    explanation.classList.add('d-none');
+                }
+            });
+        });
+
+        // Add random color classes to feature cards for dynamic appearance
+        document.addEventListener('DOMContentLoaded', function() {
+            const colorClasses = ['primary', 'success', 'danger', 'warning', 'info', 'dark'];
+            const featureCards = document.querySelectorAll('.feature-card');
+            
+            featureCards.forEach((card, index) => {
+                // Remove any existing color classes
+                card.classList.remove('card-primary', 'card-success', 'card-danger', 'card-warning', 'card-info', 'card-dark');
+                
+                // Add random color class
+                const colorClass = 'card-' + colorClasses[index % colorClasses.length];
+                card.classList.add(colorClass);
+            });
+        });
+    </script>
+</body>
+</html>

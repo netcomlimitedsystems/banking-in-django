@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Cancel Scheduled Payment - SecureBank{% endblock %}
+{% block page_title %}Cancel Scheduled Payment{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card">
+            <div class="card-body text-center p-5">
+                <i class="fas fa-exclamation-triangle fa-3x text-warning mb-4"></i>
+                <h3>Cancel Scheduled Payment</h3>
+                <p class="text-muted mb-4">
+                    Are you sure you want to cancel the scheduled payment to 
+                    <strong>{{ object.to_account_name }}</strong> ({{ object.to_account_number }})?
+                </p>
+                
+                <div class="card mb-4">
+                    <div class="card-body text-start">
+                        <p><strong>Amount:</strong> ${{ object.amount }}</p>
+                        <p><strong>Frequency:</strong> {{ object.get_frequency_display }}</p>
+                        <p><strong>Next Payment:</strong> {{ object.next_payment_date }}</p>
+                        <p><strong>Description:</strong> {{ object.description }}</p>
+                    </div>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="{% url 'transactions:scheduled_payments' %}" class="btn btn-secondary me-md-2">Keep Payment</a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="fas fa-times me-1"></i>Yes, Cancel Payment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

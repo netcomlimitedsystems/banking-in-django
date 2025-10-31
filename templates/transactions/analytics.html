@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+
+{% block title %}Financial Analytics - SecureBank{% endblock %}
+{% block page_title %}Financial Analytics{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3 mb-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-white-50">Total Income</h6>
+                        <h3 class="card-text">${{ total_income|floatformat:2 }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-arrow-down fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-white-50">Total Expenses</h6>
+                        <h3 class="card-text">${{ total_expenses|floatformat:2 }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-arrow-up fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-{% if net_flow >= 0 %}success{% else %}warning{% endif %} text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-white-50">Net Cash Flow</h6>
+                        <h3 class="card-text">${{ net_flow|floatformat:2 }}</h3>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-exchange-alt fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h6 class="card-title text-white-50">Period</h6>
+                        <h6 class="card-text">Last 30 Days</h6>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="fas fa-calendar fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Recent Transactions</h5>
+            </div>
+            <div class="card-body">
+                {% if recent_transactions %}
+                <div class="list-group list-group-flush">
+                    {% for transaction in recent_transactions %}
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="mb-1">{{ transaction.get_transaction_type_display }}</h6>
+                            <small class="text-muted">{{ transaction.description|default:"No description" }}</small>
+                            <br>
+                            <small class="text-muted">{{ transaction.created_at|date:"M d, Y" }}</small>
+                        </div>
+                        <span class="badge {% if transaction.to_account.user == user %}bg-success{% else %}bg-danger{% endif %} rounded-pill fs-6">
+                            {% if transaction.to_account.user == user %}+{% else %}-{% endif %}${{ transaction.amount }}
+                        </span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-4">
+                    <i class="fas fa-chart-bar fa-3x text-muted mb-3"></i>
+                    <h5>No Data Available</h5>
+                    <p class="text-muted">Transaction data will appear here as you use your accounts.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title mb-0">Financial Insights</h5>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <h6 class="alert-heading">
+                        <i class="fas fa-lightbulb me-2"></i>Spending Analysis
+                    </h6>
+                    <p class="mb-2">
+                        {% if net_flow > 0 %}
+                        Great! You're saving money. Consider investing your surplus.
+                        {% else %}
+                        Watch your spending. Try to reduce expenses this month.
+                        {% endif %}
+                    </p>
+                </div>
+                
+                <div class="alert alert-success">
+                    <h6 class="alert-heading">
+                        <i class="fas fa-piggy-bank me-2"></i>Savings Tip
+                    </h6>
+                    <p class="mb-0">
+                        Consider setting up automatic transfers to your savings account each pay period.
+                    </p>
+                </div>
+                
+                <div class="alert alert-warning">
+                    <h6 class="alert-heading">
+                        <i class="fas fa-chart-line me-2"></i>Budget Suggestion
+                    </h6>
+                    <p class="mb-0">
+                        Track your spending categories to identify areas for potential savings.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
